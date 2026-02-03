@@ -1,97 +1,117 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native Shopping App
 
-# Getting Started
+A mobile ecommerce application built with React Native featuring product browsing, shopping cart, and favorites functionality.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+### Core Functionality
+- **Product Catalog**: Browse products with category filters and search
+- **Shopping Cart**: Add products to cart with quantity management
+- **Favorites**: Save favorite products with local persistence
+- **Product Details**: Detailed product view with ratings and descriptions
+- **Checkout**: Simple checkout flow with order confirmation
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### UI/UX Features
+- **Category Filters**: Filter products by electronics, jewelry, clothing
+- **Search**: Real-time product search
+- **Infinite Scroll**: Load more products automatically
+- **Professional Design**: Clean ecommerce-style interface
+- **Responsive Layout**: Optimized for mobile devices
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## App Structure
 
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```
+src/
+├── api/                 # API service layer
+├── components/          # Reusable UI components
+├── hooks/              # Custom React hooks
+├── navigation/         # Navigation setup
+├── screens/            # App screens
+├── store/              # Redux store and slices
+├── types/              # TypeScript definitions
+└── utils/              # Utility functions
 ```
 
-## Step 2: Build and run your app
+## Screens
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+1. **Shop**: Product catalog with filters and search
+2. **Product Details**: Individual product view with add to cart
+3. **Shopping Cart**: Cart management with checkout
+4. **Favorites**: Saved favorite products
 
-### Android
+## Installation
 
-```sh
-# Using npm
-npm run android
+### Prerequisites
+- Node.js (>=18)
+- React Native development environment
+- Android Studio or Xcode
 
-# OR using Yarn
-yarn android
-```
+### Setup
 
-### iOS
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+2. **iOS setup** (macOS only):
+   ```bash
+   cd ios && pod install && cd ..
+   ```
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+3. **Start Metro**:
+   ```bash
+   npm start
+   ```
 
-```sh
-bundle install
-```
+4. **Run app**:
+   ```bash
+   # Android
+   npm run android
+   
+   # iOS
+   npm run ios
+   ```
 
-Then, and every time you update your native dependencies, run:
+## Technical Implementation
 
-```sh
-bundle exec pod install
-```
+### State Management
+- Redux Toolkit for predictable state management
+- Separate slices for products, cart, and favorites
+- AsyncStorage for data persistence
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Performance
+- Memoized components to prevent unnecessary re-renders
+- Optimized FlatList rendering
+- Efficient image loading and caching
 
-```sh
-# Using npm
-npm run ios
+### Code Quality
+- TypeScript for type safety
+- Custom hooks for reusable logic
+- Clean component architecture
+- Proper error handling
 
-# OR using Yarn
-yarn ios
-```
+## API
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Uses [FakeStore API](https://fakestoreapi.com/) for product data:
+- Product listings with pagination
+- Product details and images
+- Categories and ratings
+- No authentication required
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Dependencies
 
-## Step 3: Modify your app
+### Core
+- React Native 0.83.1
+- React 19.2.0
+- TypeScript 5.8.3
 
-Now that you have successfully run the app, let's make changes!
+### State & Navigation
+- @reduxjs/toolkit 2.11.2
+- react-redux 9.2.0
+- @react-navigation/native 7.1.28
+- @react-navigation/native-stack 7.12.0
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Storage & UI
+- @react-native-async-storage/async-storage 2.2.0
+- react-native-safe-area-context 5.6.2
+- react-native-screens 4.22.0
